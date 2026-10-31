@@ -1,0 +1,180 @@
+{
+    "version": "1.4.0",
+    "project": {
+        "name": "hello-scala-test",
+        "directory": "D:\\Projects\\functional_programming(MY)\\hello-scala",
+        "workspaceDir": "D:\\Projects\\functional_programming(MY)\\hello-scala",
+        "sources": [
+            "D:\\Projects\\functional_programming(MY)\\hello-scala\\src\\test\\scala",
+            "D:\\Projects\\functional_programming(MY)\\hello-scala\\src\\test\\scala-3",
+            "D:\\Projects\\functional_programming(MY)\\hello-scala\\src\\test\\java",
+            "D:\\Projects\\functional_programming(MY)\\hello-scala\\target\\out\\jvm\\scala-3.3.3\\hello-scala\\src_managed\\test",
+            "D:\\Projects\\functional_programming(MY)\\hello-scala\\Main.scala"
+        ],
+        "dependencies": [
+            "hello-scala"
+        ],
+        "classpath": [
+            "D:\\Projects\\functional_programming(MY)\\hello-scala\\.bloop\\hello-scala\\scala-3.3.3\\classes",
+            "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala3-library_3\\3.3.3\\scala3-library_3-3.3.3.jar",
+            "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala-library\\2.13.12\\scala-library-2.13.12.jar"
+        ],
+        "out": "D:\\Projects\\functional_programming(MY)\\hello-scala\\.bloop\\hello-scala",
+        "classesDir": "D:\\Projects\\functional_programming(MY)\\hello-scala\\.bloop\\hello-scala\\scala-3.3.3\\test-classes",
+        "resources": [
+            "D:\\Projects\\functional_programming(MY)\\hello-scala\\src\\test\\resources",
+            "D:\\Projects\\functional_programming(MY)\\hello-scala\\target\\out\\jvm\\scala-3.3.3\\hello-scala\\resource_managed\\test"
+        ],
+        "scala": {
+            "organization": "org.scala-lang",
+            "name": "scala-compiler",
+            "version": "3.3.3",
+            "options": [
+                
+            ],
+            "jars": [
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala3-library_3\\3.3.3\\scala3-library_3-3.3.3.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala-library\\2.13.12\\scala-library-2.13.12.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala3-compiler_3\\3.3.3\\scala3-compiler_3-3.3.3.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala3-interfaces\\3.3.3\\scala3-interfaces-3.3.3.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\tasty-core_3\\3.3.3\\tasty-core_3-3.3.3.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\modules\\scala-asm\\9.5.0-scala-1\\scala-asm-9.5.0-scala-1.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-sbt\\compiler-interface\\1.9.3\\compiler-interface-1.9.3.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\jline\\jline-reader\\3.19.0\\jline-reader-3.19.0.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\jline\\jline-terminal\\3.19.0\\jline-terminal-3.19.0.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\jline\\jline-terminal-jna\\3.19.0\\jline-terminal-jna-3.19.0.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-sbt\\util-interface\\1.9.2\\util-interface-1.9.2.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\net\\java\\dev\\jna\\jna\\5.3.1\\jna-5.3.1.jar"
+            ],
+            "setup": {
+                "order": "mixed",
+                "addLibraryToBootClasspath": false,
+                "addCompilerToClasspath": false,
+                "addExtraJarsToClasspath": false,
+                "manageBootClasspath": false,
+                "filterLibraryFromClasspath": false
+            },
+            "bridgeJars": [
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala3-sbt-bridge\\3.3.3\\scala3-sbt-bridge-3.3.3.jar",
+                "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala3-sbt-bridge\\3.3.3\\scala3-sbt-bridge-3.3.3.jar"
+            ]
+        },
+        "java": {
+            "options": [
+                
+            ]
+        },
+        "test": {
+            "frameworks": [
+                {
+                    "names": [
+                        "org.scalacheck.ScalaCheckFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "org.specs2.runner.Specs2Framework",
+                        "org.specs2.runner.SpecsFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "org.specs.runner.SpecsFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "org.scalatest.tools.Framework",
+                        "org.scalatest.tools.ScalaTestFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "com.novocode.junit.JUnitFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "munit.Framework"
+                    ]
+                },
+                {
+                    "names": [
+                        "zio.test.sbt.ZTestFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "weaver.framework.CatsEffect"
+                    ]
+                },
+                {
+                    "names": [
+                        "hedgehog.sbt.Framework"
+                    ]
+                }
+            ],
+            "options": {
+                "excludes": [
+                    
+                ],
+                "arguments": [
+                    
+                ]
+            }
+        },
+        "platform": {
+            "name": "jvm",
+            "config": {
+                "home": "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\cache\\arc\\https\\github.com\\adoptium\\temurin21-binaries\\releases\\download\\jdk-21.0.12.1%252B1\\OpenJDK21U-jdk_x64_windows_hotspot_21.0.12.1_1.zip\\jdk-21.0.12.1+1",
+                "options": [
+                    "-Duser.dir=D:\\Projects\\functional_programming(MY)\\hello-scala"
+                ]
+            },
+            "mainClass": [
+                
+            ]
+        },
+        "resolution": {
+            "modules": [
+                {
+                    "organization": "org.scala-lang",
+                    "name": "scala3-library_3",
+                    "version": "3.3.3",
+                    "configurations": "default",
+                    "artifacts": [
+                        {
+                            "name": "scala3-library_3",
+                            "path": "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala3-library_3\\3.3.3\\scala3-library_3-3.3.3.jar"
+                        },
+                        {
+                            "name": "scala3-library_3",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala3-library_3\\3.3.3\\scala3-library_3-3.3.3-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.scala-lang",
+                    "name": "scala-library",
+                    "version": "2.13.12",
+                    "configurations": "default",
+                    "artifacts": [
+                        {
+                            "name": "scala-library",
+                            "path": "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala-library\\2.13.12\\scala-library-2.13.12.jar"
+                        },
+                        {
+                            "name": "scala-library",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Volodya\\AppData\\Local\\Coursier\\Cache\\v1\\https\\repo1.maven.org\\maven2\\org\\scala-lang\\scala-library\\2.13.12\\scala-library-2.13.12-sources.jar"
+                        }
+                    ]
+                }
+            ]
+        },
+        "tags": [
+            "test"
+        ]
+    }
+}
