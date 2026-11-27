@@ -1,0 +1,37 @@
+{
+  "variantId": 8,
+  "slug": "parcel_locker",
+  "rows": 500000,
+  "seed": 8000066,
+  "errorRate": 0.05,
+  "rowOutcomes": {
+    "valid": 475202,
+    "type_enum_invalid": 2763,
+    "type_int_malformed": 4330,
+    "type_token_invalid": 6990,
+    "type_positive_int_violation": 4449,
+    "unknown_event": 3061,
+    "column_count": 2012,
+    "empty_event": 1193
+  },
+  "csv": "generated\\variant_08_parcel_locker.csv",
+  "entityRefs": {
+    "PICKUP": {
+      "dangling_unknown": 6279,
+      "resolved": 158101,
+      "dangling_near_miss": 2415
+    },
+    "DEPOSIT": {
+      "created": 203148,
+      "duplicate": 10611
+    },
+    "EXPIRED_REMOVAL": {
+      "resolved": 45026,
+      "dangling_near_miss": 711,
+      "dangling_unknown": 1839
+    }
+  },
+  "liveEntitiesAtEnd": {
+    "parcel": 21
+  }
+}

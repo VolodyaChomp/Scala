@@ -1,0 +1,21 @@
+# Custom IDE & Agents
+.agents/
+.idea/
+.bsp/
+.metals/
+.bloop/
+.vscode/
+.scala-build/
+
+# sbt & Build outputs
+target/
+**/project/target/
+**/project/project/
+**/generated/*.csv
+
+# Logs & OS junk
+*.log
+*.iml
+*.iws
+.DS_Store
+Thumbs.db
