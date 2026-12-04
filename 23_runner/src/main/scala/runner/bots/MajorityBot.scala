@@ -2,13 +2,6 @@ package runner.bots
 
 import runner.*
 
-/**
- * Ансамблевий автопілот, який ухвалює рішення за мажоритарним правилом (Majority Voting).
- *
- * Опитує трьох ботів (GreedyBot, ReflexBot, StrategicBot).
- * Якщо хоча б 2 боти проголосували за одну й ту саму дію — обирається вона.
- * Якщо голоси розділилися порівну (1:1:1) — обирається пріоритетна дія першого бота.
- */
 class MajorityBot(val bots: List[CyberBot]) extends CyberBot:
 
   def this(seed: Long = 2026L) = this(List(
@@ -17,20 +10,38 @@ class MajorityBot(val bots: List[CyberBot]) extends CyberBot:
     new StrategicBot(seed + 303L)
   ))
 
-  override def name: String = "MajorityEnsembleBot"
-
   override def decide(observation: Observation): Action =
-    val votes = bots.map(_.decide(observation))
-
-    // Підрахунок голосів
-    val grouped = votes.groupBy(identity).view.mapValues(_.size).toMap
-
-    // Знаходимо дію з максимальною кількістю голосів
-    val (winnerAction, maxVotes) = grouped.maxBy(_._2)
-
-    if maxVotes >= 2 then
-      // Мажоритарна перемога (2:1 або 3:0)
-      winnerAction
+    if observation.timeBudgetNanos < 2_000L then
+      TunnelPhysics.safeReflexAction(observation)
     else
-      // Нічия (1:1:1) — обираємо голос першого бота
-      votes.headOption.getOrElse(Action.KeepRunning)
+      val heroLane = observation.hero.lane
+      val rawVotes: List[(CyberBot, Action)] = bots.map(bot => bot -> bot.decide(observation))
+
+      val immediateSafeVotes: List[(CyberBot, Action)] = observation.upcoming.headOption match
+        case None => rawVotes
+        case Some(nextSlice) =>
+          rawVotes.filter { (_, action) =>
+            TunnelPhysics.isValidMove(heroLane, action) &&
+            TunnelPhysics.isActionSafe(nextSlice, heroLane, action)
+          }
+
+      val survivingRootActions: List[(Action, Int)] = StrategicBot.evaluateRootActions(observation)
+      val nonDeadEndVotes: List[(CyberBot, Action)] =
+        if survivingRootActions.isEmpty then immediateSafeVotes
+        else
+          val survivingSet = survivingRootActions.map(_._1).toSet
+          val filtered = immediateSafeVotes.filter((_, act) => survivingSet.contains(act))
+          if filtered.nonEmpty then filtered else immediateSafeVotes
+
+      if nonDeadEndVotes.isEmpty then
+        TunnelPhysics.safeReflexAction(observation)
+      else
+        val counts: Map[Action, Int] =
+          nonDeadEndVotes.map(_._2).groupBy(identity).view.mapValues(_.size).toMap
+        val (winnerAction, maxVotes) = counts.maxBy(_._2)
+
+        if maxVotes >= 2 then winnerAction
+        else
+          nonDeadEndVotes.collectFirst { case (_: StrategicBot, act) => act }
+            .orElse(nonDeadEndVotes.collectFirst { case (_: ReflexBot, act) => act })
+            .getOrElse(nonDeadEndVotes.head._2)
